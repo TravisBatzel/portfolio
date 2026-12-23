@@ -650,3 +650,67 @@ main {
     font-size: 0.82rem;
     line-height: 1.5;
 }
+/* Selected projects */
+.project-heading, .project-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.project-heading {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+.project-heading h2 { margin: 0; }
+.project-controls { margin-left: auto; }
+#project-position {
+    font: 13px monospace;
+    color: #bdbdbd;
+    margin-right: 8px;
+}
+.project-controls button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid #555;
+    color: #eee;
+    background: #161616;
+    cursor: pointer;
+}
+.project-controls button:hover:enabled { background: #eee; color: #111; }
+.project-controls button:disabled { opacity: .35; cursor: default; }
+.project-controls svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+#projects :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+#project-track {
+    --visible: 3;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% + 24px) / var(--visible) - 24px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #555 #191919;
+    padding: 5px 0 16px;
+}
+#project-track .project-card {
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s, border-color .18s;
+}
+#project-track .project-image { height: clamp(190px, 18vw, 245px); }
+#project-track .project-content { display: flex; flex: 1; flex-direction: column; padding: 22px; }
+#project-track .project-number { margin-bottom: 10px; }
+#project-track .tags { margin-top: auto; padding-top: 20px; }
+.drone-outline { display: none; }
+.drone-image.missing img { display: none; }
+.drone-image.missing .drone-outline { display: block; height: 94%; width: 100%; color: #ababab; }
+@media (max-width: 1080px) { #project-track { --visible: 2; } }
+@media (max-width: 720px) { #project-track { --visible: 1; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #project-track .project-card:hover { transform: translateY(-4px); border-color: #888; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
