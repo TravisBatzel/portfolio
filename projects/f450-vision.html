@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>F450-Vision Drone | Travis Batzel</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../project.css">
+<script defer src="../project.js"></script>
+</head>
+<body>
+<nav><a class="nav-name" href="../index.html">Travis Batzel</a><a href="../index.html#f450">← All projects</a></nav>
+<main>
+<header class="intro">
+    <div class="summary">
+        <p class="kicker">CSCE 480 &nbsp; / &nbsp; FALL 2026</p>
+        <h1>F450-Vision<br><span>Drone</span></h1>
+        <p class="lead">F450-Vision uses RGB and thermal cameras to detect people and guide a quadcopter’s yaw during supervised flight.</p>
+        <p>Developed for Classical AI at North Central College, the system runs on a Raspberry Pi 5. An operator selects a person in the video feed, and the aircraft turns in place to center that person in the frame.</p>
+        <div class="resources">
+            <a class="button primary" href="../assets/projects/f450-vision/documents/f450-vision-paper.pdf" target="_blank" rel="noopener">Paper ↗</a>
+            <button class="button" disabled>Demo · Coming soon</button>
+        </div>
+    </div>
+    <figure class="gallery" aria-label="F450 hardware photographs">
+        <div class="slides" tabindex="0" aria-label="Aircraft photographs. Use left and right arrows to browse.">
+            <img src="../assets/projects/f450-vision/f450-vision-hero.webp" alt="Assembled F450 with its GPS mast and front sensor mount" data-label="Aircraft">
+            <img loading="lazy" src="../assets/projects/f450-vision/f450-vision-sensors.webp" alt="HT-301 thermal camera, RGB camera and forward LiDAR" data-label="Sensors">
+            <img loading="lazy" src="../assets/projects/f450-vision/f450-vision-pixhawk.webp" alt="Pixhawk 2.4.8 flight controller and receiver wiring" data-label="Flight controller">
+            <img loading="lazy" src="../assets/projects/f450-vision/f450-vision-underside.webp" alt="Underside with the Pi enclosure and downward optical flow sensor" data-label="Underside">
+            <img loading="lazy" src="../assets/projects/f450-vision/f450-vision-side-mount.webp" alt="Side view of the camera bracket and landing gear clearance" data-label="Mount">
+            <img loading="lazy" src="../assets/projects/f450-vision/f450-vision-front.webp" alt="Front view showing the sensor array below the airframe" data-label="Front">
+        </div>
+        <button class="expand" aria-label="Expand photograph" title="Expand photograph" hidden>⤢</button>
+        <figcaption hidden>
+            <span class="counter"></span><span class="caption" aria-live="polite"></span>
+            <button aria-label="Previous photograph">←</button><button aria-label="Next photograph">→</button>
+        </figcaption>
+        <div class="thumbnails"></div>
+    </figure>
+</header>
+<section id="design-story" class="chapter">
+    <div><p class="kicker">01 / SYSTEM ARCHITECTURE</p><h2>Hardware and Flight Control</h2></div>
+    <div class="copy">
+        <p>The F450 quadcopter uses a Pixhawk 2.4.8 flight controller for stabilization and motor control. A Raspberry Pi 5 companion computer handles image acquisition, neural network inference, sensor fusion, and mission logic. The two computers exchange flight data and commands over MAVLink.</p>
+        <p>A browser-based heads-up display (HUD) on an iPad provides live video, telemetry, and target selection over a dedicated 5 GHz Wi-Fi network. A separate FlySky radio link gives the operator manual control.</p>
+    </div>
+    <figure class="architecture">
+        <div><b>iPad</b><span>Video and selection</span></div>
+        <div class="line">5 GHz Wi-Fi</div>
+        <div><b>Raspberry Pi 5</b><span>Vision and mission logic</span></div>
+        <div class="line">MAVLink</div>
+        <div><b>Pixhawk 2.4.8</b><span>Flight stabilization</span></div>
+        <figcaption>Operator and flight data connections · The independent radio link is omitted.</figcaption>
+    </figure>
+</section>
+<section class="chapter">
+    <div><p class="kicker">02 / IMPLEMENTATION</p><h2>Computer Vision and Sensor Fusion</h2></div>
+    <div class="copy">
+        <p>The Raspberry Pi runs a pretrained YOLOv8n convolutional neural network (CNN) through ONNX Runtime on every third RGB frame. The software aligns each detection with the corresponding region of a 384 × 288 thermal image from an HT-301 infrared camera.</p>
+        <p>The fusion algorithm compares temperatures inside the selected person’s bounding box with the surrounding background. When the thermal contrast supports the RGB detection, the algorithm increases the displayed confidence score by 25% of the gap between the RGB score and 100%.</p>
+        <figure class="score">
+            <figcaption>One stationary observation</figcaption>
+            <div>RGB only <span><i style="width:39.4%"></i></span><b>39.4%</b></div>
+            <div>With thermal <span><i style="width:54.5%"></i></span><b>54.5%</b></div>
+            <small>Both scores refer to the same detection. A single observation cannot establish a change in detection accuracy.</small>
+        </figure>
+        <p>The cameras update at different rates. The software retains the operator’s selection for up to 1.5 seconds across missed detections. Thermal evidence expires after 350 milliseconds. Yaw corrections require fresh target data.</p>
+    </div>
+</section>
+<section class="chapter">
+    <div><p class="kicker">03 / TEST RESULTS</p><h2>Performance and Flight Validation</h2></div>
+    <div class="copy">
+        <h3>Computational Performance</h3>
+        <p>In bench tests with live camera input and simulated flight telemetry, the yaw controller received fresh target data in 589 of 593 samples (99.3%). The yaw calculation averaged 0.04 ms, excluding image acquisition, inference, and communication latency.</p>
+        <h3>Flight Testing</h3>
+        <p>Supervised indoor flights demonstrated autonomous takeoff, altitude hold, landing, and disarming. The system also corroborated RGB detections with thermal imagery in flight. Yaw control kept a slow-moving person in view for short periods by rotating the aircraft in place.</p>
+        <p>During one ascent, the estimated altitude reached 1.74 m against a 1.60 m setpoint. Excessive climb rate triggered a backup landing.</p>
+        <details><summary>Test limitations and flight readiness</summary><p>Testing covered a limited range of subjects and conditions. The development configuration bypassed several Pixhawk pre-arm checks and included additional monitoring on the Raspberry Pi. Expanded testing requires restoring those checks and resolving a compass fault. Tracking accuracy, endurance, and vibration effects remain unmeasured.</p></details>
+    </div>
+</section>
+<section class="chapter">
+    <div><p class="kicker">04 / LESSONS LEARNED</p><h2>Engineering Considerations and Future Development</h2></div>
+    <div class="copy">
+        <p>Video streaming and inference pushed the Raspberry Pi close to its processing limit. In flight, intermittent detection loss interrupted tracking even though the yaw calculation itself took less than a millisecond.</p>
+        <p>Further testing would compare detection gaps with vibration measurements and camera timestamps. A stabilized mount could reduce image motion at the cost of additional payload mass.</p>
+        <p>Moving inference to a handheld ground station could reduce onboard mass and power demand. Evaluating that design would require comparing end-to-end video latency, link reliability, and flight endurance with the onboard system.</p>
+        <a class="paper-link" href="../assets/projects/f450-vision/documents/f450-vision-paper.pdf" target="_blank" rel="noopener">Read the full technical paper ↗</a>
+    </div>
+</section>
+<footer><a href="../index.html#f450">← All projects</a><a href="#">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

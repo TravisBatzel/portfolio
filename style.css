@@ -714,3 +714,23 @@ main {
     #project-track .project-card:hover { transform: translateY(-4px); border-color: #888; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Published project pages */
+#f450 {scroll-margin-top: 100px}
+#project-track .case-link:focus-visible {outline-offset:-4px}
+.case-link { position: relative; }
+.case-link h3 span {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(12,12,12,.84);
+    color: #eee;
+    font: 20px/1 Arial, sans-serif;
+    pointer-events: none;
+}
+.case-link:hover h3 span {color:white}
