@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>3-Axis Magnetometer | Travis Batzel</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../project.css">
+<script defer src="../project.js"></script>
+<style>
+.gallery .slides img {min-width:0}
+.gallery .caption {min-height:3em}
+@media(max-width:600px){.chapter h2 {font-size:clamp(1.8rem,8vw,2.25rem)}}
+</style>
+</head>
+<body>
+<nav><a class="nav-name" href="../index.html">Travis Batzel</a><a href="../index.html#magnetometer">← All projects</a></nav>
+<main>
+<header class="intro">
+    <div class="summary">
+        <p class="kicker">NORTH CENTRAL COLLEGE &nbsp; / &nbsp; SUMMER 2026</p>
+        <h1>3-Axis<br><span style="font-size:.77em">Magnetometer</span></h1>
+        <p class="lead">A modular instrument for measuring magnetic field components along three perpendicular axes.</p>
+        <p>Developed through the Physics Department’s Summer Undergraduate Research program. The project combined analog signal conditioning, noise characterization, and embedded data acquisition.</p>
+    </div>
+    <figure class="gallery" aria-label="Magnetometer hardware and oscilloscope captures">
+        <div class="slides" tabindex="0" aria-label="Use left and right arrows to browse images.">
+            <img src="../assets/projects/magnetometer/magnetometer-hero.jpg" alt="Assembled magnetometer in its 3D-printed enclosure" data-label="instrument">
+            <img src="../assets/projects/magnetometer/signal-board.webp" alt="Three-channel signal-conditioning PCB for the X, Y, and Z probes" data-label="signal-conditioning board">
+            <img src="../assets/projects/magnetometer/acquisition.webp" alt="Arduino Uno R4 Minima and ADS8688 inside the enclosure" data-label="acquisition electronics">
+            <img src="../assets/projects/magnetometer/power-supply.webp" alt="Alternate power supply with output terminals and switches" data-label="power supply">
+            <img src="../assets/projects/magnetometer/noise-before.png" alt="Amplifier output without output decoupling capacitors" data-label="unfiltered amplifier output">
+            <img src="../assets/projects/magnetometer/noise-after.png" alt="Amplifier output with 1 µF ceramic and 10 µF electrolytic capacitors" data-label="decoupled amplifier output">
+        </div>
+        <button class="expand" aria-label="Expand image" title="Expand image" hidden>⤢</button>
+        <figcaption hidden>
+            <span class="counter"></span><span class="caption" aria-live="polite"></span>
+            <button aria-label="Previous image">←</button><button aria-label="Next image">→</button>
+        </figcaption>
+        <div class="thumbnails"></div>
+    </figure>
+</header>
+<section class="chapter">
+    <div><p class="kicker">01 / ELECTRICAL DESIGN</p><h2>Signal Conditioning</h2></div>
+    <div class="copy">
+        <p>A single PCB contains three identical channels, one for each Hall probe. Each channel uses a REF102-based constant-current source to excite the probe and an INA121 instrumentation amplifier to amplify its differential output.</p>
+        <p>An adjustable offset centers each signal within the input range of the 16-bit ADS8688 analog-to-digital converter.</p>
+    </div>
+</section>
+<section class="chapter">
+    <div><p class="kicker">02 / EXPERIMENTAL VALIDATION</p><h2>Noise Characterization and Gain Accuracy</h2></div>
+    <div class="copy">
+        <p>Oscilloscope measurements compared amplifier output before and after the addition of a 1 µF ceramic capacitor and a 10 µF electrolytic capacitor at the output. The decoupled circuit exhibited lower broadband and low-frequency noise.</p>
+        <p>Gain tests showed a linear response at nominal gains of 50× and 250×. At the 50× setting, the measured gain was 49.97×.</p>
+    </div>
+</section>
+<section class="chapter">
+    <div><p class="kicker">03 / EMBEDDED SYSTEMS</p><h2>Data Acquisition Firmware</h2></div>
+    <div class="copy">
+        <p>An Arduino Uno R4 Minima reads the three probe channels in sequence over SPI. The firmware assigns channels 0, 1, and 2 to the X, Y, and Z probes, respectively.</p>
+        <p>Each USB serial record contains one raw reading per axis in X, Y, Z order. The host computer applies calibration after receiving the measurements.</p>
+    </div>
+</section>
+<section class="chapter">
+    <div><p class="kicker">04 / MECHANICAL DESIGN</p><h2>Enclosure Design and Fabrication</h2></div>
+    <div class="copy">
+        <p>The magnetometer and alternate power supply each have a separate 3D-printed case and lid. The magnetometer housing includes a perforated lid and side openings for wiring.</p>
+        <p>The mechanical design files also include a mounting plate for the Arduino and ADC, a probe support arm, and mounts for positioning the probes on the test apparatus.</p>
+    </div>
+</section>
+<section class="chapter">
+    <div><p class="kicker">05 / RESEARCH TEAM</p><h2>Contributions</h2></div>
+    <div class="copy">
+        <p><strong>Travis Batzel</strong> — Noise characterization, firmware, and enclosure design<br>
+        <strong>Cameron Gidlund</strong> — Acquisition software and calibration<br>
+        <strong>Dr. Paul Bloom</strong> — Faculty advisor and original PCB design<br>
+        <strong>Dr. Susan Kempinger</strong> — Faculty advisor</p>
+        <p>Travis Batzel and Cameron Gidlund coauthored the instrument build guide.</p>
+    </div>
+</section>
+<footer><a href="../index.html#magnetometer">← All projects</a><a href="#">Back to top ↑</a></footer>
+</main>
+</body>
+</html>
