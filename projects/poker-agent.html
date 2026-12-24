@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Adaptive Poker Agent | Travis Batzel</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../project.css">
+<style>
+.terminal img {display:block;max-height:540px;width:auto;margin:auto;border-radius:14px}
+.terminal figcaption {text-align:center;margin-top:14px}
+.score .equation {font:italic clamp(1.2rem,2.5vw,2rem) Georgia,serif;color:#eee}
+table {border-collapse:collapse;width:100%;font-size:.94rem;font-variant-numeric:tabular-nums;margin-top:14px}
+th,td {text-align:right;border-top:1px solid #343434;padding:11px 0}
+th {font-weight:400;color:#bbb}
+th:first-child {text-align:left}
+thead th {border:none}
+@media(max-width:600px){
+.chapter h2 {font-size:clamp(1.8rem,8vw,2.25rem)}
+table {font-size:.84rem}
+.terminal img {max-height:430px}
+}
+</style>
+</head>
+<body>
+<nav><a class="nav-name" href="../index.html">Travis Batzel</a><a href="../index.html#poker-agent">← All projects</a></nav>
+<main>
+<header class="intro">
+    <div class="summary">
+        <p class="kicker">CSCE 480 &nbsp; / &nbsp; FALL 2026</p>
+        <h1>Adaptive<br><span>Poker Agent</span></h1>
+        <p class="lead">A three-card poker agent uses hand probabilities and the player’s betting history to choose whether to fold, call, or raise.</p>
+        <p>Developed in Python for Classical AI at North Central College, the agent evaluates each action by its expected monetary value. Cumulative profit over repeated hands serves as the performance measure.</p>
+        <div class="resources"><a class="button primary" href="../assets/projects/poker-agent/documents/poker-agent-paper.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
+    </div>
+    <figure class="terminal">
+        <img src="../assets/projects/poker-agent/poker-agent-hero.png" alt="Three-card poker terminal showing the player’s three cards, two visible computer cards, and the opening bet prompt">
+        <figcaption class="caption">Player view before the opening bet</figcaption>
+    </figure>
+</header>
+<section class="chapter">
+    <div><p class="kicker">01 / GAME DESIGN</p><h2>Decision Making Under Uncertainty</h2></div>
+    <div class="copy">
+        <p>Each participant receives three cards from a shuffled 52-card deck. Both can see their own hand and two of the opponent’s cards. The third card remains hidden until showdown.</p>
+        <p>In the final version, the player opens with $5 or $10. The agent can fold, call, or raise by $5 or $10. If the agent raises, the player can call or fold. A call leads to showdown, where the stronger hand wins and tied hands split the pot.</p>
+    </div>
+</section>
+<section class="chapter">
+    <div><p class="kicker">02 / AGENT DESIGN</p><h2>Hand Strength and Expected Value</h2></div>
+    <div class="copy">
+        <p>With five known cards, the agent evaluates all 47 possibilities for the player’s hidden card. It compares each resulting hand against its own, counting a tie as half a win.</p>
+        <figure class="score">
+            <p class="equation">RHS = (W + 0.5T) / (W + L + T)</p>
+            <small>Relative hand strength (RHS) uses the agent’s wins (W), losses (L), and ties (T) across the 47 possible hands.</small>
+        </figure>
+        <p>The agent groups revealed hands by opening bet. If $10 openings have historically indicated stronger hands, it lowers its own strength estimate against that bet. A confidence weight limits the influence of small samples.</p>
+        <p>For each raise, the agent estimates how often the player will fold and how strong the agent’s hand will be if called. It selects the action with the highest expected value. A fold updates the player’s response history without revealing the hidden card.</p>
+    </div>
+</section>
+<section class="chapter">
+    <div><p class="kicker">03 / EXPERIMENTAL RESULTS</p><h2>Adversarial Testing</h2></div>
+    <div class="copy">
+        <p>Version 1 allowed opening bets up to the player’s full bankroll. A player could make a large bet when the hidden card completed a strong hand that the two visible cards did little to signal. The agent’s cumulative profit fell from $170 at hand 150 to $30 at hand 250.</p>
+        <p>Version 2 restricted opening bets to $5 or $10 and gave more weight to the differences in player behavior between those bets. The agent finished 500 consecutive hands against adversarial play with a cumulative profit of $520.</p>
+        <figure class="score">
+            <figcaption>Agent profit by test run</figcaption>
+            <table aria-label="Results for the two versions of the poker agent">
+                <thead><tr><th scope="col">Measure</th><th scope="col">V1</th><th scope="col">V2</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Hands played</th><td>250</td><td>500</td></tr>
+                    <tr><th scope="row">Total profit</th><td>$30</td><td>$520</td></tr>
+                    <tr><th scope="row">Profit per hand</th><td>$0.12</td><td>$1.04</td></tr>
+                </tbody>
+            </table>
+            <small>Source · Section VII, Table II and profit per hand calculations</small>
+        </figure>
+    </div>
+</section>
+<section class="chapter">
+    <div><p class="kicker">04 / ENGINEERING CONSIDERATIONS</p><h2>Betting Rules and Agent Limitations</h2></div>
+    <div class="copy">
+        <p>The betting order gives the agent an advantage. It can fold before committing money to the pot, while the player must place an opening bet. The final agent still showed predictable behavior, frequently folding against a visible ace or pair.</p>
+        <p>The revised betting limits reduced the agent’s exposure to large losses. Because the rules and the weighting of player history changed together, the test results do not isolate the contribution of either change.</p>
+        <a class="paper-link" href="../assets/projects/poker-agent/documents/poker-agent-paper.pdf" target="_blank" rel="noopener">Read the full technical paper ↗</a>
+    </div>
+</section>
+<footer><a href="../index.html#poker-agent">← All projects</a><a href="#">Back to top ↑</a></footer>
+</main>
+</body>
+</html>
