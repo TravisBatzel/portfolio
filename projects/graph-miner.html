@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Genetic Graph Miner | Travis Batzel</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../project.css">
+<style>
+.application img {display:block;width:100%;border-radius:16px}
+.application figcaption {margin-top:12px}
+.score div.equation {display:block;margin:0;font:italic clamp(1.35rem,3vw,2.35rem) Georgia,serif;letter-spacing:-.02em}
+.results {font-variant-numeric:tabular-nums}
+.results table {width:100%;border-collapse:collapse;margin-top:18px;table-layout:fixed;font-size:.9rem}
+.results th {font-weight:normal;color:#bbb;text-align:left}
+.results th:first-child {width:27%}
+.results th,.results td {padding:9px 0;border-bottom:1px solid #303030}
+.results td {text-align:right}
+.results td::before {content:"";display:inline-block;width:calc(100% - 4em);margin-right:.6em;height:9px;border-radius:2px;background:linear-gradient(to right,var(--series) var(--rate),#303030 var(--rate));vertical-align:middle}
+.results td {--series:#eee}
+.results td+td {--series:#999}
+.results td span {height:auto;background:none;display:inline-block;width:3.4em}
+.results tr>*+* {padding-left:14px}
+.results thead th:nth-child(2)::before,.results thead th:nth-child(3)::before {content:"";display:inline-block;width:.65em;height:.65em;margin-right:.5em;background:#eee}
+.results thead th:nth-child(3)::before {background:#999}
+@media(max-width:600px){
+.results th:first-child {width:32%}
+.results tr>*+* {padding-left:8px}
+.results td::before {display:block;width:100%;height:6px;margin:4px 0}
+.results td,.results th {font-size:.8rem}
+.chapter h2 {font-size:clamp(1.85rem,8vw,2.25rem)}
+}
+</style>
+</head>
+<body>
+<nav><a class="nav-name" href="../index.html">Travis Batzel</a><a href="../index.html#graph-miner">← All projects</a></nav>
+<main>
+<header class="intro">
+    <div class="summary">
+        <p class="kicker">CSCE 480 &nbsp; / &nbsp; FALL 2026</p>
+        <h1>Genetic<br><span>Graph Miner</span></h1>
+        <p class="lead">A genetic algorithm searches for the fewest links needed to connect a set of nodes in a network.</p>
+        <p>Developed for Classical AI at North Central College, the Python application uses Pygame to display the network, accept node selections, and highlight the best connected subgraph found.</p>
+        <div class="resources"><a class="button primary" href="../assets/projects/graph-miner/documents/graph-miner-paper.pdf" target="_blank" rel="noopener">Paper ↗</a></div>
+    </div>
+    <figure class="application">
+        <a href="../assets/projects/graph-miner/graph-miner-hero.png" target="_blank" rel="noopener" aria-label="Open full-size application screenshot">
+            <img src="../assets/projects/graph-miner/graph-miner-hero.png" alt="Graph Miner application showing seven selected nodes in black and eight highlighted links">
+        </a>
+        <figcaption class="caption">Sample search on COST239 · 7 of 7 required nodes connected using 8 links</figcaption>
+    </figure>
+</header>
+<section class="chapter">
+    <div><p class="kicker">01 / PROBLEM DEFINITION</p><h2>Network Optimization</h2></div>
+    <div class="copy">
+        <p>The COST239 benchmark used in this study contains 19 nodes and 37 undirected links. Each link has a cost of one. A valid solution must connect every required node, but it can also use other nodes as intermediate connections.</p>
+        <p>Two test sets each contain seven required nodes. Set M1 can connect all seven directly with six links. Set M2 requires at least two intermediate nodes, increasing the minimum cost to eight links.</p>
+    </div>
+</section>
+<section class="chapter">
+    <div><p class="kicker">02 / IMPLEMENTATION</p><h2>Genetic Algorithm Design</h2></div>
+    <div class="copy">
+        <p>Each candidate is a 37-bit chromosome. A bit value of 1 includes the corresponding link in the subgraph. Starting at the lowest-numbered required node, a depth-first search counts how many required nodes are reachable.</p>
+        <figure class="score">
+            <div class="equation">F(x) = 100C(x) − E(x)</div>
+            <small>C(x) counts reachable required nodes, including the starting node. E(x) counts all selected links.</small>
+        </figure>
+        <p>The 100-point reward for connecting one more required node exceeds the cost of all 37 links. Among candidates with equal connectivity, the one with fewer links ranks higher.</p>
+        <p>Each generation retains the highest-scoring half of the population. Single-point crossover combines pairs of parents, and independent bit flips introduce mutations in the offspring.</p>
+    </div>
+</section>
+<section class="chapter">
+    <div><p class="kicker">03 / EXPERIMENTAL RESULTS</p><h2>Algorithm Performance</h2></div>
+    <div class="copy">
+        <p>Increasing the population from 20 to 320 candidates raised the optimal solution rate from 40% to 100% for M1 and from 0% to 55% for M2. Each configuration ran for 100 generations with a 1% mutation probability per bit.</p>
+        <figure class="score results">
+            <figcaption>Trials reaching the minimum link count</figcaption>
+            <table aria-label="Optimal solution rate by population size">
+                <thead><tr><th scope="col">Population</th><th scope="col">M1</th><th scope="col">M2</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">10</th><td style="--rate:40%"><span>40%</span></td><td style="--rate:0%"><span>0%</span></td></tr>
+                    <tr><th scope="row">20</th><td style="--rate:40%"><span>40%</span></td><td style="--rate:0%"><span>0%</span></td></tr>
+                    <tr><th scope="row">40</th><td style="--rate:60%"><span>60%</span></td><td style="--rate:10%"><span>10%</span></td></tr>
+                    <tr><th scope="row">80</th><td style="--rate:75%"><span>75%</span></td><td style="--rate:15%"><span>15%</span></td></tr>
+                    <tr><th scope="row">160</th><td style="--rate:95%"><span>95%</span></td><td style="--rate:35%"><span>35%</span></td></tr>
+                    <tr><th scope="row">320</th><td style="--rate:100%"><span>100%</span></td><td style="--rate:55%"><span>55%</span></td></tr>
+                </tbody>
+            </table>
+            <small>20 trials per population size for each set. M1 requires 6 links and M2 requires 8. Data from Table I of the paper.</small>
+        </figure>
+        <p>Increasing the generation limit produced smaller gains. With 20 candidates, extending the run from 200 to 500 generations raised the M1 optimal solution rate from 50% to 55%. The mean cost for M2 remained at 10.70 links.</p>
+    </div>
+</section>
+<section class="chapter">
+    <div><p class="kicker">04 / ENGINEERING CONSIDERATIONS</p><h2>Fitness Function Limitations</h2></div>
+    <div class="copy">
+        <p>A link to an intermediate node costs one point immediately. It earns a connectivity reward only when the path reaches another required node. Selection may therefore discard useful partial paths before they can contribute to a complete solution. This could help explain the lower success rate for M2.</p>
+        <p>A follow-up experiment could hold the total number of candidate evaluations constant while varying population size and generation count. This would isolate the tradeoff between evaluating more candidates per generation and running more generations.</p>
+        <a class="paper-link" href="../assets/projects/graph-miner/documents/graph-miner-paper.pdf" target="_blank" rel="noopener">Read the full technical paper ↗</a>
+    </div>
+</section>
+<footer><a href="../index.html#graph-miner">← All projects</a><a href="#">Back to top ↑</a></footer>
+</main>
+</body>
+</html>
