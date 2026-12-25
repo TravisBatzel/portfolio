@@ -27,7 +27,7 @@ const portfolioProjects = [
     {
         id: "swoolly",
         title: "Swoolly",
-        featured: true,
+        featured: false,
         page: null,
         categories: ["Software"],
         images: [{"src": "assets/projects/swoolly/swoolly-input.PNG", "alt": "Swoolly nutrition tracking dashboard", "type": ""}, {"src": "assets/projects/swoolly/swoolly-hero.PNG", "alt": "Swoolly workout program dashboard", "type": ""}],
@@ -47,7 +47,7 @@ const portfolioProjects = [
     {
         id: "audio-guestbook",
         title: "Audio Guestbook",
-        featured: true,
+        featured: false,
         page: null,
         categories: ["Embedded Systems"],
         images: [{"src": "assets/projects/audio-guestbook/audio-guestbook-hero.JPG", "alt": "Telephone audio guestbook", "type": "photo"}],
